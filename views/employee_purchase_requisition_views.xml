@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_purchase_requisition_view_form_reset_to_draft" model="ir.ui.view">
+        <field name="name">employee.purchase.requisition.view.form.reset.to.draft</field>
+        <field name="model">employee.purchase.requisition</field>
+        <field name="inherit_id" ref="top_requisition_management.employee_purchase_requisition_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_department_cancel']" position="after">
+                <button name="action_reset_to_draft"
+                        string="Reset to Draft"
+                        type="object"
+                        invisible="state != 'waiting_department_approval'"
+                        confirm="Reset this requisition to draft? Any approvals given so far will be discarded and it will need to be confirmed again."
+                        help="Return the requisition to New and restart the approval chain."
+                        groups="top_requisition_management.employee_requisition_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
